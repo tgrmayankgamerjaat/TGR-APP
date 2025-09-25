@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TGR Paid App</title>
+  <style>
+    :root{
+      --bg: #008080;        /* teal background */
+      --card: #eafaf9;      /* light teal card */
+      --accent: #009688;    /* teal green for buttons */
+      --text: #222;         /* dark text */
+      --muted: #555;        /* muted gray text */
+      --white: #ffffff;
+    }
+
+    body {
+      margin:0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Poppins", sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    .app {
+      width:380px;
+      max-width:95%;
+      background: var(--card);
+      border-radius:24px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+      overflow:hidden;
+      padding:20px;
+    }
+
+    header {
+      text-align:center;
+      font-weight:600;
+      font-size:18px;
+      margin-bottom:12px;
+      color: var(--text);
+    }
+
+    .screen {
+      display:none;
+      padding:10px;
+    }
+
+    .screen.active {
+      display:block;
+    }
+
+    .card {
+      background: var(--white);
+      padding:16px;
+      border-radius:16px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.05);
+      text-align:center;
+    }
+
+    input[type="text"] {
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      border-radius:10px;
+      border:1px solid #ccc;
+      outline:none;
+    }
+
+    .btn {
+      width:100%;
+      padding:12px;
+      margin-top:14px;
+      border:none;
+      border-radius:10px;
+      background: var(--accent);
+      color: var(--white);
+      font-weight:600;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .btn:hover {
+      background:#00796b;
+    }
+
+    .btn.secondary {
+      background:transparent;
+      color:var(--accent);
+      border:2px solid var(--accent);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size:14px;
+    }
+
+    footer {
+      margin-top:10px;
+      text-align:center;
+      font-size:13px;
+      color: var(--muted);
+    }
+
+    .loader {
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      margin-top:10px;
+    }
+    .dot {
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:var(--accent);
+      opacity:0.3;
+      animation: bounce 1s infinite;
+    }
+    .dot:nth-child(2){animation-delay:0.2s;}
+    .dot:nth-child(3){animation-delay:0.4s;}
+
+    @keyframes bounce {
+      0%,100%{transform:translateY(0);opacity:0.3;}
+      50%{transform:translateY(-8px);opacity:1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>APP OWNER TGR MAYANK</header>
+
+    <!-- Splash Screen -->
+    <div id="splash" class="screen active">
+      <div class="card">
+        <h2>Welcome Gamer 🎮</h2>
+        <p class="muted">Loading app...</p>
+      </div>
+    </div>
+
+    <!-- Key Screen -->
+    <div id="keyscreen" class="screen">
+      <div class="card">
+        <h2>Enter Paid Key</h2>
+        <input id="paidKey" type="text" placeholder="Enter app key" />
+        <button id="submitKey" class="btn">Submit Key</button>
+        <button id="contactOwner" class="btn secondary">Contact App Owner</button>
+      </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home" class="screen">
+      <div class="card">
+        <h2>Home Page</h2>
+        <button id="addGameBtn" class="btn">Add Game</button>
+      </div>
+    </div>
+
+    <!-- Enter Game -->
+    <div id="enterGame" class="screen">
+      <div class="card">
+        <h2>Enter Game Name</h2>
+        <input id="gameName" type="text" placeholder="Type game name" />
+        <button id="submitGame" class="btn">Submit</button>
+      </div>
+    </div>
+
+    <!-- Checking -->
+    <div id="checking" class="screen">
+      <div class="card">
+        <h2>Checking Game Server...</h2>
+        <div class="loader">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checked -->
+    <div id="checked" class="screen">
+      <div class="card">
+        <h2>Game Checking Success ✅</h2>
+      </div>
+    </div>
+
+    <!-- Server Info -->
+    <div id="serverInfo" class="screen">
+      <div class="card">
+        <h2>Server Info</h2>
+<pre>
+SERVER NAME 🧾
+INDIAN 🇮🇳
+
+FF LOCATION 📍
+UTTAR PRADESH 🇮🇳
+
+FF CITY 📍
+MZN 🇮🇳
+
+VILL 📍
+HARSOLI
+</pre>
+      </div>
+    </div>
+
+    <!-- Unlock -->
+    <div id="unlock" class="screen">
+      <div class="card">
+        <h2>Unlock Successful 🎉</h2>
+      </div>
+    </div>
+
+    <!-- Diamonds -->
+    <div id="diamondsMenu" class="screen">
+      <div class="card">
+        <h2>Diamonds Menu</h2>
+        <input id="diamondInput" type="text" placeholder="Enter Diamonds" />
+        <button id="sendDiamondsBtn" class="btn">Diamonds Send</button>
+      </div>
+    </div>
+
+    <!-- Sending -->
+    <div id="sendingDiamonds" class="screen">
+      <div class="card">
+        <h2>Sending Diamonds...</h2>
+        <div class="loader">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>APP OWNER TGR MAYANK</footer>
+  </div>
+
+  <script>
+    const CORRECT_KEY = 'TGR.PAID.DIAMOND.INJACTOR.BY.MAYANK.GHOST.HACKER';
+    const TELEGRAM_LINK = 'https://t.me/TGRMAYANK';
+
+    const screens = {};
+    ['splash','keyscreen','home','enterGame','checking','checked','serverInfo','unlock','diamondsMenu','sendingDiamonds'].forEach(id=>{
+      screens[id]=document.getElementById(id);
+    });
+
+    function show(id){
+      Object.values(screens).forEach(s=>s.classList.remove('active'));
+      screens[id].classList.add('active');
+    }
+
+    setTimeout(()=>show('keyscreen'),2000);
+
+    document.getElementById('contactOwner').onclick=()=>window.open(TELEGRAM_LINK,'_blank');
+    document.getElementById('submitKey').onclick=()=>{
+      const v=document.getElementById('paidKey').value.trim();
+      if(v===CORRECT_KEY){
+        show('home');
+      }else{
+        window.open(TELEGRAM_LINK,'_blank');
+        document.getElementById('paidKey').value='';
+      }
+    };
+
+    document.getElementById('addGameBtn').onclick=()=>show('enterGame');
+    document.getElementById('submitGame').onclick=()=>{
+      const g=document.getElementById('gameName').value.trim();
+      if(!g){alert("Enter game name");return;}
+      show('checking');
+      setTimeout(()=>{show('checked');
+        setTimeout(()=>{show('serverInfo');
+          setTimeout(()=>{show('unlock');
+            setTimeout(()=>show('diamondsMenu'),2000);
+          },8000);
+        },3000);
+      },7000);
+    };
+
+    document.getElementById('sendDiamondsBtn').onclick=()=>{
+      show('sendingDiamonds');
+      setTimeout(()=>{
+        alert("Diamonds sent! ✅ Check your FF ID");
+        show('diamondsMenu');
+      },8000);
+    };
+  </script>
+</body>
+</html>
